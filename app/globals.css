@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f7f9;
+  --surface: #ffffff;
+  --surface-muted: #eef2f0;
+  --ink: #20252b;
+  --ink-muted: #69717b;
+  --line: #d9dfdf;
+  --positive: #19745e;
+  --positive-soft: #dceee8;
+  --negative: #a84448;
+  --negative-soft: #f3dede;
+  --warning: #9a681c;
+  --warning-soft: #f2e5c9;
+  --neutral-soft: #e8ebef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--background);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background:
+    linear-gradient(180deg, rgba(246, 247, 249, 0.92), rgba(238, 242, 240, 0.92)),
+    radial-gradient(circle at 20% 0%, rgba(25, 116, 94, 0.11), transparent 34%),
+    radial-gradient(circle at 82% 8%, rgba(168, 68, 72, 0.08), transparent 26%);
+  color: var(--ink);
+  font-family: "Geist", "Satoshi", "Aptos", "Segoe UI", sans-serif;
+  font-feature-settings: "tnum" 1, "ss01" 1;
+  overflow-x: hidden;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgba(25, 116, 94, 0.35);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(25, 116, 94, 0.2);
+}
+
+.number-font {
+  font-family: "Geist Mono", "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(217, 223, 223, 0.65), rgba(255, 255, 255, 0.9), rgba(217, 223, 223, 0.65));
+  background-size: 220% 100%;
+  animation: shimmer 1.25s ease-in-out infinite;
+}
+
+.cascade-in {
+  animation: cascade-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--index, 0) * 45ms);
+}
+
+.landing-copy {
+  width: calc(100svw - 2rem);
+  max-width: 56rem;
+}
+
+.landing-hero-measure {
+  width: calc(100svw - 3rem);
+  max-width: 42rem;
+}
+
+.landing-hero-wide {
+  width: calc(100svw - 2rem);
+  max-width: 48rem;
+}
+
+.landing-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 72%, transparent);
+}
+
+.landing-stream {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  animation: landing-drift 18s ease-in-out infinite alternate;
+}
+
+.landing-tile {
+  animation: landing-rise 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--index, 0) * 60ms);
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 220% 0;
+  }
+  to {
+    background-position: -220% 0;
+  }
+}
+
+@keyframes cascade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes landing-drift {
+  from {
+    transform: translate3d(0, 0, 0) rotate(-5deg);
+  }
+  to {
+    transform: translate3d(-18px, 16px, 0) rotate(-5deg);
+  }
+}
+
+@keyframes landing-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (min-width: 640px) {
+  .landing-copy,
+  .landing-hero-measure,
+  .landing-hero-wide {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
